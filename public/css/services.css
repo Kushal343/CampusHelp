@@ -1,0 +1,132 @@
+form label[hidden] {
+  display: none;
+}
+.pool-route {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  background: #edf3ff;
+  color: #224ea8;
+  border: 1px solid #d6e3fd;
+  border-radius: 14px;
+  text-align: left;
+  gap: 13px;
+  font-size: var(--text-ui);
+  padding: 12px 18px;
+  margin-bottom: var(--space-4);
+}
+.pool-route:hover {
+  background: #e4eeff;
+}
+.pool-route small,
+.pool-list small {
+  display: block;
+  color: #506581;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.pool-route strong,
+.pool-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pool-route strong {
+  color: var(--blue);
+  margin-left: auto;
+  flex: none;
+}
+.pool-group {
+  margin-bottom: var(--space-6);
+}
+.pool-group h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  gap: 9px;
+  color: #234b99;
+}
+.pool-list {
+  display: grid;
+  gap: 10px;
+}
+.pool-list label,
+.item-reply {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.pool-list label {
+  cursor: pointer;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+}
+.pool-list label:has(:checked) {
+  background: var(--pale);
+  border-color: #adc6ff;
+}
+.pool-list input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+}
+.pool-list b {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+}
+.pool-list label > span {
+  min-width: 0;
+}
+.more-pools summary {
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 650;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+[data-form='pool'] output {
+  font-weight: 650;
+  font-size: var(--text-ui);
+}
+.Lost {
+  background: #fff0ed;
+  color: #ae3e2c;
+}
+.Found {
+  background: #e2f7ed;
+  color: #126944;
+}
+.item-reply p {
+  white-space: pre-wrap;
+  margin: 6px 0 10px;
+}
+.item-reply .help {
+  position: static;
+}
+[data-form='item'] input[type='date'] {
+  min-width: 0;
+}
+@media (max-width: 580px) {
+  .pool-route {
+    padding: 11px;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .pool-route strong {
+    gap: 0;
+  }
+  .pool-route > svg {
+    display: none;
+  }
+  .pool-route small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  .pool-route {
+    flex-wrap: wrap;
+  }
+}

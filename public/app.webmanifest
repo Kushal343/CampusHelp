@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "CampusHelp · BITS Pilani",
+  "short_name": "CampusHelp",
+  "description": "Get help and answer requests near you on campus.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fc",
+  "theme_color": "#285ce8",
+  "icons": [
+    {"src":"/assets/icon192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/assets/icon512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

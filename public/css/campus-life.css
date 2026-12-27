@@ -1,0 +1,103 @@
+.life-partner {
+  background: #e8efff;
+  color: #2758be;
+}
+.life-match {
+  background: #daf6ed;
+  color: #066956;
+}
+.life-poll.badge,
+.study-choices .life-poll {
+  background: #f1eaff;
+  color: #7241be;
+}
+.life-spots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+  color: #305374;
+  margin-bottom: 17px;
+}
+.life-spots b {
+  flex-shrink: 0;
+}
+.life-spots progress,
+.life-result progress {
+  height: 9px;
+  border: 0;
+  min-width: 0;
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  accent-color: #149578;
+}
+.life-spots progress::-webkit-progress-bar,
+.life-result progress::-webkit-progress-bar {
+  background: #e5eaf3;
+}
+.life-spots progress::-webkit-progress-value {
+  background: #149578;
+  border-radius: var(--radius-control);
+}
+.life-result progress::-webkit-progress-value {
+  background: #7856ce;
+  border-radius: var(--radius-control);
+}
+.poll-options {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.life-tabs {
+  flex-wrap: wrap;
+}
+.life-tabs .chip {
+  flex-shrink: 0;
+}
+.life-details .meta strong {
+  max-width: 66%;
+}
+.life-option,
+.life-result {
+  background: var(--surface);
+  border: 1px solid #dce2f1;
+  border-radius: 12px;
+  padding: 13px;
+  color: #243d63;
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.life-option:hover,
+.life-result.picked {
+  background: #f6f3ff;
+  border-color: #9d80e4;
+  color: #6638bb;
+}
+.life-result .meta {
+  gap: 10px;
+}
+.life-result .meta span {
+  flex: none;
+  font-size: var(--text-sm);
+}
+.life-result svg {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.life-details > small {
+  display: block;
+  line-height: 1.5;
+}
+.remaining {
+  color: var(--blue);
+}
+dialog[data-view='lifeForm'] input {
+  min-width: 0;
+}
+.study-search:has([name='lifeSport'][hidden]) {
+  grid-template-columns: 1fr;
+}

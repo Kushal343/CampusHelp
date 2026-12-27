@@ -1,0 +1,220 @@
+@media (max-width: 760px) {
+  [data-page='groups'] #requests .filters {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  [data-page='groups'] #requests .chip {
+    padding: 0 11px;
+  }
+}
+.group-menu,
+.plan-info,
+.group-roster,
+.plan-detail {
+  display: grid;
+  gap: var(--space-3);
+}
+.group-menu button,
+.plan-info > div,
+.route-intro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.group-menu button {
+  justify-content: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 12px;
+  font-size: var(--text-ui);
+}
+.group-menu button:hover {
+  border-color: #abc4ff;
+  background: #f7faff;
+}
+.group-menu button > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.group-menu small,
+.route-intro small {
+  margin-top: var(--space-1);
+}
+.badge.cab {
+  background: #e7f1ff;
+  color: #235bcb;
+}
+.badge.order,
+.group-menu button:nth-child(2) .symbol {
+  background: #fff1e4;
+  color: #ac5211;
+}
+.badge.recurring,
+.group-menu button:last-child .symbol {
+  background: #f2ecff;
+  color: #683cb7;
+}
+.plan-info {
+  margin: 9px 0 14px;
+  gap: 9px;
+  font-weight: 550;
+  font-size: var(--text-sm);
+  color: #41516c;
+}
+.plan-info svg {
+  color: #5f7297;
+}
+.estimate,
+.schedule-next {
+  color: #076f55;
+  background: #eaf9f3;
+  font-size: var(--text-sm);
+  border-radius: 9px;
+  margin: 0 auto 17px 0;
+  padding: 7px 10px;
+  font-weight: 650;
+}
+.plan-detail {
+  font-size: var(--text-ui);
+  overflow-wrap: anywhere;
+}
+.plan-detail .journey {
+  font-size: var(--text-sm);
+  margin: 0;
+}
+.plan-detail .journey small {
+  font-size: var(--text-xs);
+}
+.plan-detail .link {
+  margin: 0 auto;
+}
+.group-roster {
+  background: #fafbfe;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+  font-size: var(--text-sm);
+}
+.group-roster > div {
+  border-top: 1px solid #e4eaf6;
+  padding-top: 9px;
+}
+.group-roster .meta > b:last-child {
+  flex: none;
+}
+.group-roster small {
+  margin-top: var(--space-1);
+}
+.plan-detail .bubble b {
+  display: block;
+  font-size: var(--text-xs);
+  margin-bottom: 2px;
+}
+[data-form='groupChat'] {
+  flex-direction: row;
+  gap: var(--space-2);
+}
+[data-form='groupChat'] button {
+  padding: 0 14px;
+}
+.plan-detail .chat:empty {
+  display: none;
+}
+.cart-editor {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-width: 0;
+  margin: 0;
+}
+.cart-editor legend {
+  font-weight: 700;
+  font-size: var(--text-ui);
+}
+.cart-editor .meta {
+  margin-top: 11px;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+.cart-lines {
+  display: grid;
+  gap: 10px;
+}
+.cart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 55px 75px 22px;
+  gap: 7px;
+  align-items: end;
+}
+.cart-row:only-child button {
+  visibility: hidden;
+}
+.cart-row button {
+  height: 40px;
+}
+.cart-row label {
+  font-size: var(--text-xs);
+}
+.cart-row input {
+  padding: 9px 6px;
+}
+.route-intro {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.schedule-card p {
+  font-size: var(--text-ui);
+  margin-bottom: var(--space-1);
+}
+.schedule-card .schedule-next {
+  background: var(--pale);
+  color: #244ca8;
+  margin: 15px 0 10px;
+}
+.schedule-card .card-footer {
+  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+}
+.schedule-card .card-footer button {
+  min-height: 38px;
+}
+.weekdays label {
+  padding: 7px 9px;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+form[data-form='group'],
+form[data-form='schedule'] {
+  gap: 13px;
+}
+input[type='datetime-local'],
+input[type='time'] {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .hero:has([data-act='chooseGroup'])::before {
+    mask-image: linear-gradient(90deg, transparent 12%, #000 42%);
+  }
+  .cart-row {
+    grid-template-columns: 1fr 1fr 28px;
+  }
+  .cart-row label:first-child {
+    grid-column: 1/-1;
+  }
+  .route-intro {
+    align-items: start;
+  }
+  .group-menu .symbol {
+    width: 34px;
+    height: 34px;
+  }
+  .plan-detail .journey {
+    grid-template-columns: 1fr;
+    padding: var(--space-3);
+    gap: 3px;
+  }
+  .plan-detail .journey b + small {
+    margin-top: 6px;
+  }
+}

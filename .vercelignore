@@ -1,0 +1,12 @@
+.cache
+.env*
+.git
+.vercel
+data
+*.db*
+*.log
+node_modules
+tests
+scripts
+*.cmd
+README.md
