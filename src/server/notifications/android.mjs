@@ -1,22 +1,40 @@
-import { JWT } from 'google-auth-library';
+import { IdentityPoolClient, JWT } from 'google-auth-library';
+import { getVercelOidcToken } from '@vercel/functions/oidc';
 import { fail } from '../validation.mjs';
 
-export function firebaseSender(env = process.env, transport = fetch) {
-  const { FCM_PROJECT_ID: project, FCM_CLIENT_EMAIL: email, FCM_PRIVATE_KEY: key } = env;
-  if (!/^[a-z][a-z0-9-]{4,29}$/.test(project || '') || !email || !key) return null;
-  const client = new JWT({
-    email,
-    key: key.replaceAll('\\n', '\n'),
-    scopes: ['https://www.googleapis.com/auth/firebase.messaging'],
-  });
-  return async (message) => {
+const scopes = ['https://www.googleapis.com/auth/firebase.messaging'];
+export function firebaseSender(
+  env = process.env,
+  transport = fetch,
+  supplier = getVercelOidcToken,
+) {
+  const { FCM_CLIENT_EMAIL: email, FCM_PRIVATE_KEY: key } = env;
+  const hosted = env.VERCEL === '1';
+  const project = hosted ? 'campushelp-bits' : env.FCM_PROJECT_ID;
+  let client;
+  if (hosted) {
+    if (env.VERCEL_ENV !== 'production') return null;
+    client = new IdentityPoolClient({
+      audience:
+        '//iam.googleapis.com/projects/336089539269/locations/global/workloadIdentityPools/campushelp-vercel/providers/production',
+      subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
+      subject_token_supplier: { getSubjectToken: () => supplier() },
+      service_account_impersonation_url:
+        'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/campushelp-push@campushelp-bits.iam.gserviceaccount.com:generateAccessToken',
+      scopes,
+    });
+  } else {
+    if (!/^[a-z][a-z0-9-]{4,29}$/.test(project || '') || !email || !key) return null;
+    client = new JWT({ email, key: key.replaceAll('\\n', '\n'), scopes });
+  }
+  return async (message, validateOnly = false) => {
     const { token } = await client.getAccessToken();
     const response = await transport(
       'https://fcm.googleapis.com/v1/projects/' + project + '/messages:send',
       {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message, validate_only: validateOnly }),
         signal: AbortSignal.timeout(8000),
       },
     );

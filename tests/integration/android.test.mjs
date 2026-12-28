@@ -2,8 +2,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { migrate } from '../../src/server/db/database.mjs';
-import { androidPush } from '../../src/server/notifications/android.mjs';
+import { androidPush, firebaseSender } from '../../src/server/notifications/android.mjs';
 import { start, student, post } from '../support/client.mjs';
+
+test('keyless FCM sender only runs on production and fails closed without identity', async () => {
+  for (const env of [
+    {},
+    { VERCEL: '1', VERCEL_ENV: 'preview' },
+    { VERCEL: '1', VERCEL_ENV: 'development' },
+  ]) {
+    assert.equal(firebaseSender(env), null);
+  }
+  let attempted = false;
+  const send = firebaseSender(
+    { VERCEL: '1', VERCEL_ENV: 'production' },
+    async () => {
+      attempted = true;
+    },
+    async () => {
+      throw Error('Missing identity');
+    },
+  );
+  await assert.rejects(send({ topic: 'test' }, true), /Missing identity/);
+  assert.equal(attempted, false);
+});
 
 test('Android routing respects owner, expiry, rotation, TTL, invalid tokens and logout', async (t) => {
   const db = new DatabaseSync(':memory:');
