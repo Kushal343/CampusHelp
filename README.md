@@ -2,6 +2,8 @@
 
 **[Open the live app](https://campushelp-bits.vercel.app)**
 
+The [native Android client](android/README.md) supports Google sign-in, GPS check-ins and optional Firebase notifications. See [GitHub Releases](https://github.com/Kushal343/CampusHelp/releases) for downloads. Version 1.0 opens the website. Version 2.0 is the native testing build.
+
 A mobile-friendly web app for students to request and offer help around campus. Node.js 24 serves the UI and a SQLite database. Dependencies are installed in this workspace. On a fresh checkout run `npm ci --ignore-scripts` before starting. No build step is required.
 
 ## Campus isolation

@@ -1,0 +1,10 @@
+<resources>
+  <style name="CampusTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorAccent">#2154D3</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowBackground">#F5F7FC</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowNoTitle">true</item>
+  </style>
+  <string name="rules">I agree to the community rules. No harassment, spam, unsafe tasks or sharing private information. Violations may lead to removal.</string></resources>
+
