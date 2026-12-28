@@ -4,6 +4,7 @@ import { APP_ORIGIN, demo, TEST_DB } from './config.mjs';
 import { openDatabase } from './db/database.mjs';
 import { seed } from './db/seed.mjs';
 import { createPush } from './notifications/push.mjs';
+import { androidPush } from './notifications/android.mjs';
 import { createMatching } from './matching/scheduler.mjs';
 import { createAvailability } from './matching/availability.mjs';
 import { createSchedules } from './matching/schedules.mjs';
@@ -26,14 +27,13 @@ export function createApp({ serverless = false, background = () => {} } = {}) {
     db,
     process.env.VAPID_SUBJECT || APP_ORIGIN || 'mailto:preview@example.invalid',
   );
-  if (serverless) {
-    const notify = push.notify;
-    push.notify = (...args) => {
-      const delivery = notify(...args);
-      background(delivery);
-      return delivery;
-    };
-  }
+  const android = androidPush(db);
+  const notifyWeb = push.notify;
+  push.notify = (...args) => {
+    const delivery = Promise.all([notifyWeb(...args), android.notify(...args)]);
+    if (serverless) background(delivery);
+    return delivery;
+  };
   const matching = createMatching(db, (user, row, until) => {
     const ttl = Math.floor((until - Date.now()) / 1000);
     if (ttl > 0)
@@ -115,6 +115,8 @@ export function createApp({ serverless = false, background = () => {} } = {}) {
       ...settings,
       areaActive: !!gps || settings.checkinEnd > now,
       pushEnabled: push.enabled(token),
+      androidPush: android.status(token),
+      blocked: storage.all('SELECT subject FROM blocks WHERE actor=?', me.id).map((r) => r.subject),
       pushKey: push.publicKey,
     };
   }
@@ -122,6 +124,7 @@ export function createApp({ serverless = false, background = () => {} } = {}) {
   const router = createRouter({
     storage,
     authenticate,
+    android,
     state,
     push,
     requests,

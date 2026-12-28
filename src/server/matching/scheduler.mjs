@@ -61,6 +61,7 @@ export function createMatching(db, send) {
     const { coordinates } = campuses[row.campusId];
     const list = [];
     for (const u of available) {
+      if (blocked.get(u.user, row.owner, row.owner, u.user)) continue;
       const window = invitationWindow(u, now);
       if (window.reason || row.created < window.start) continue;
       const prefs = JSON.parse(u.preferences);
@@ -106,6 +107,9 @@ export function createMatching(db, send) {
     }
     return list.sort((a, b) => b.score - a.score || a.last - b.last || a.user - b.user);
   }
+  const blocked = db.prepare(
+    'SELECT 1 FROM blocks WHERE (actor=? AND subject=?) OR (actor=? AND subject=?)',
+  );
   function tick(now = Date.now()) {
     // Single Node process. Each wave, its account budgets and inbox entries commit together.
     for (const row of due.all(now)) {

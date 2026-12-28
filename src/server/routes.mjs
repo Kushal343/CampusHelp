@@ -6,6 +6,7 @@ import { configurePush } from './notifications/alerts.mjs';
 export function createRouter({
   storage,
   authenticate,
+  android,
   state,
   push,
   requests,
@@ -70,6 +71,18 @@ export function createRouter({
     if (path === '/api/gps') return location.gps(me, b, token, now);
 
     if (path === '/api/push') return configurePush(push, me, b, token);
+    if (path === '/api/android-push') return android.configure(me, b, token);
+    if (path === '/api/block') {
+      if (
+        !Number.isSafeInteger(b.subject) ||
+        b.subject === me.id ||
+        !storage.get('SELECT 1 FROM users WHERE id=? AND campusId=?', b.subject, me.campusId)
+      )
+        fail('Invalid student.');
+      if (b.undo === true) run('DELETE FROM blocks WHERE actor=? AND subject=?', me.id, b.subject);
+      else run('INSERT OR IGNORE INTO blocks VALUES(?,?)', me.id, b.subject);
+      return { ok: true };
+    }
     if (path === '/api/read') {
       run('UPDATE alerts SET seen=1 WHERE user=? AND id<=?', me.id, Number(b.through));
       return { ok: true };

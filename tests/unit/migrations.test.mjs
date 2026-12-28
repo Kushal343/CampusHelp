@@ -23,7 +23,7 @@ test('upgrade preserves existing accounts, active requests, chat and queued invi
   `);
   migrate(db);
   migrate(db);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 11);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 12);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM users').get().n, 2);
   assert.equal(db.prepare('SELECT user FROM sessions').get().user, 1);
   const row = db.prepare('SELECT * FROM requests WHERE id=1').get();

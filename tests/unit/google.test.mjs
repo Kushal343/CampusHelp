@@ -52,7 +52,7 @@ test('libSQL migration ledger and account identities survive a second connection
     run('INSERT INTO users(email,campusId,googleSubject) VALUES(?,?,?)', 'other', 'PIL', '1234'),
   );
   connect(db, true);
-  assert.equal(get('SELECT count(*) n FROM schema_migrations').n, 11);
+  assert.equal(get('SELECT count(*) n FROM schema_migrations').n, 12);
   assert.deepEqual(get('SELECT email,campusId FROM users WHERE googleSubject=?', '1234'), {
     email,
     campusId: 'GOA',

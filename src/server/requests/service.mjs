@@ -75,6 +75,18 @@ export function createRequests(storage, matching, notify) {
     if (!r) fail('Request unavailable.', 404);
     const owner = me.id === r.owner,
       helper = me.id === r.helper;
+    const other = owner ? r.helper : r.owner;
+    if (
+      ['accept', 'message'].includes(b.action) &&
+      get(
+        'SELECT 1 FROM blocks WHERE (actor=? AND subject=?) OR (actor=? AND subject=?)',
+        me.id,
+        other,
+        other,
+        me.id,
+      )
+    )
+      fail('Contact is unavailable.', 403);
     const matched = r.state === 'accepted';
     if (r.itemDate && b.action !== 'message') fail('Use Lost & found for this post.', 403);
     const ready = r.loanMinutes

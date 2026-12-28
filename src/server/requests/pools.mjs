@@ -21,6 +21,18 @@ export function createPool({ get, run, transaction }, matching, notify) {
       if (rows.some((row) => !row || row.state !== 'open' || row.expires <= now))
         fail('A request is no longer open. Review the pool again.', 409);
       if (rows.some((row) => row.owner === me.id)) fail('You cannot accept your own request.', 403);
+      if (
+        rows.some((row) =>
+          get(
+            'SELECT 1 FROM blocks WHERE (actor=? AND subject=?) OR (actor=? AND subject=?)',
+            me.id,
+            row.owner,
+            row.owner,
+            me.id,
+          ),
+        )
+      )
+        fail('Contact is unavailable.', 403);
       const key = poolKey(rows[0]);
       if (!key || rows.some((row) => poolKey(row) !== key))
         fail('Choose deliveries from one area to the same destination.');

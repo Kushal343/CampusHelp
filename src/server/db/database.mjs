@@ -16,6 +16,7 @@ const migrations = [
   '009-campus-life.sql',
   '010-multi-campus.sql',
   '011-google-identity.sql',
+  '012-android.sql',
 ];
 
 export function transaction(db, fn) {

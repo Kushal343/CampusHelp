@@ -1,4 +1,8 @@
 .cache/
+android/private/
+android/dist/
+*.jks
+*.p12
 data/
 .env*
 !.env.example
@@ -6,3 +10,9 @@ node_modules/
 *.log
 
 .vercel
+
+android/.gradle/
+android/build/
+android/local.properties
+**/google-services*.json
+*service-account*.json
